@@ -1,24 +1,53 @@
-# Gilded Rose starting position in C# xUnit
+﻿# Gilded Rose Refactoring Kata
 
-## Build the project
+A refactored implementation of the [Gilded Rose Kata](https://github.com/emilybache/GildedRose-Refactoring-Kata) using **C# 13**, **.NET 9**, and **Clean Architecture / DDD** principles.
 
-Use your normal build tools to build the projects in Debug mode.
-For example, you can use the `dotnet` command line tool:
+## Project Structure
 
-``` cmd
-dotnet build GildedRose.sln -c Debug
-```
+## Architecture
 
-## Run the Gilded Rose Command-Line program
+This project follows **Clean Architecture** with clear separation of concerns:
 
-For e.g. 10 days:
+- **Domain Layer** — Contains business entities, rules, and interface contracts. No external dependencies.
+- **Application Layer** — Orchestrates use cases. Depends only on the Domain layer.
+- **Infrastructure Layer** — Implements repositories and factories. Depends on the Domain layer.
+- **Presentation Layer** — Entry point (console app). Depends on Application and Infrastructure layers. Has no direct reference to the Domain layer.
 
-``` cmd
-GildedRose/bin/Debug/net8.0/GildedRose 10
-```
+### Dependency Graph
 
-## Run all the unit tests
+Each layer registers its own services via DI extension methods (`AddApplication()`, `AddInfrastructure()`), keeping the Presentation layer clean and free of Domain knowledge.
 
-``` cmd
-dotnet test
-```
+## Business Rules
+
+| Item | SellIn | Quality |
+|------|--------|---------|
+| **General items** | Decreases by 1 | Decreases by 1 (by 2 after sell date) |
+| **Aged Brie** | Decreases by 1 | Increases by 1 (max 40) |
+| **Backstage passes** | Decreases by 1 | Increases by 1 (by 3 ≤7 days, by 4 ≤2 days, drops to 0 after concert) |
+| **Sulfuras** | Never changes | Never changes (always 80) |
+| **Conjured** | Decreases by 1 | Decreases by 2 (min 0) |
+
+## Key Design Decisions
+
+- **Clean Architecture** — Strict layer separation with dependencies pointing inward (Domain has no external references).
+- **Factory Pattern** — `InventoryItemServiceFactory` selects the correct domain service based on item name, resolved via DI using `IServiceProvider`.
+- **Dependency Injection** — All services registered via `Microsoft.Extensions.DependencyInjection` with appropriate lifetimes (Scoped for stateful services, Transient for stateless domain services).
+- **DI Extension Methods** — Each layer exposes an `AddX()` extension method, keeping `Startup.cs` clean and decoupled from Domain types.
+- **DTOs** — `InventoryUpdateResultDto` carries before/after item state from the Application layer to the Presentation layer, keeping output concerns out of business logic.
+- **Async/Await** — Repository interface is async (`Task`-based) to support future database implementations.
+- **Configurable simulation** — Number of days is passed as a command-line argument (defaults to 2).
+
+## Run
+
+Run the inventory simulation for a specified number of days (defaults to 2):
+
+## Test
+
+## Technologies
+
+- .NET 9
+- C# 13
+- xUnit
+- Moq
+- Verify (Approval Testing)
+- Microsoft.Extensions.DependencyInjection

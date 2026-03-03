@@ -12,6 +12,14 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		README.md = README.md
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GildedRose.Domain", "GildedRose.Domain\GildedRose.Domain.csproj", "{0E9CB57E-E0C7-468D-958E-2EA9317B57C6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gildedrose.Application", "Gildedrose.Application\Gildedrose.Application.csproj", "{11450399-290A-4309-83B1-7B181ED965AC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GildedRose.Infrastructure", "GildedRose.Infrastructure\GildedRose.Infrastructure.csproj", "{CA1EE10B-49CD-4B08-82BD-D44D3F4D4771}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -26,6 +34,18 @@ Global
 		{CB6715CE-A283-4C70-9C1B-F58822077731}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CB6715CE-A283-4C70-9C1B-F58822077731}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CB6715CE-A283-4C70-9C1B-F58822077731}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E9CB57E-E0C7-468D-958E-2EA9317B57C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E9CB57E-E0C7-468D-958E-2EA9317B57C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E9CB57E-E0C7-468D-958E-2EA9317B57C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E9CB57E-E0C7-468D-958E-2EA9317B57C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11450399-290A-4309-83B1-7B181ED965AC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11450399-290A-4309-83B1-7B181ED965AC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11450399-290A-4309-83B1-7B181ED965AC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11450399-290A-4309-83B1-7B181ED965AC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CA1EE10B-49CD-4B08-82BD-D44D3F4D4771}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CA1EE10B-49CD-4B08-82BD-D44D3F4D4771}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CA1EE10B-49CD-4B08-82BD-D44D3F4D4771}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CA1EE10B-49CD-4B08-82BD-D44D3F4D4771}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
