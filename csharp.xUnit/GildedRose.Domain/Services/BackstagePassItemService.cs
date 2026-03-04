@@ -1,10 +1,14 @@
 ﻿using GildedRose.Domain.Entities;
 using GildedRose.Domain.Interfaces;
+using GildedRose.Domain.Settings;
+using Microsoft.Extensions.Options;
 
 namespace GildedRose.Domain.Services
 {
-    public class BackstagePassItemService() : IInventoryItemService
+    public class BackstagePassItemService(IOptions<QualitySettings> qualitySettings) : IInventoryItemService
     {
+        private readonly QualitySettings _settings = qualitySettings.Value;
+
         public Item UpdateSellInAndQuality(Item item)
         {
             item.SellIn--;
@@ -12,13 +16,13 @@ namespace GildedRose.Domain.Services
             if (IsConcertPassed(item))
             {
                 //Quality drops to 0 after the concert
-                item.Quality = 0;
+                item.Quality = _settings.MinQuality;
             }
             else
             {
                 int increment = GetQualityIncrement(item);
-                //The Quality of an item is never more than 40 and cannot be negative
-                item.Quality = Math.Min(item.Quality + increment, 40);
+                //The Quality of an item is never more than 40 and cannot be negative. That is configurable via QualitySettings.MaxQuality and QualitySettings.MinQuality.
+                item.Quality = Math.Min(item.Quality + increment, _settings.MaxQuality);
             }
 
             return item;
@@ -31,11 +35,11 @@ namespace GildedRose.Domain.Services
         private int GetQualityIncrement(Item item)
         {
             //Quality increases by 3 when there are 7 days or less and by 4 when there are 2 days or less
-            if (item.SellIn <= 7)
-                return 3;
-
             if (item.SellIn <= 2)
                 return 4;
+
+            if (item.SellIn <= 7)
+                return 3;
            
             return 1;
         }

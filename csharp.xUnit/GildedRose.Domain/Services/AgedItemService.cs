@@ -1,21 +1,22 @@
 ﻿using GildedRose.Domain.Entities;
 using GildedRose.Domain.Interfaces;
+using GildedRose.Domain.Settings;
+using Microsoft.Extensions.Options;
 
 namespace GildedRose.Domain.Services
 {
-    public class AgedItemService() : IInventoryItemService
+    public class AgedItemService(IOptions<QualitySettings> qualitySettings) : IInventoryItemService
     {
+        private readonly QualitySettings _settings = qualitySettings.Value;
+
         public Item UpdateSellInAndQuality(Item item)
-        {            
+        {
             item.SellIn--;
 
-            //The Quality of an item is never more than 40
-            item.Quality = Math.Min(item.Quality + 1, 40);
+            //The Quality of an item is never more than 40. That is configurable via QualitySettings.MaxQuality.
+            item.Quality = Math.Min(item.Quality + 1, _settings.MaxQuality);
 
-            return item;    
-
-            //TODO: Decide if the quality of "Aged Brie" increases by 2 after the sell by date has passed.
-            //For now, I will keep it increasing by 1. It depends on the business logic.
+            return item;
         }
     }
 }

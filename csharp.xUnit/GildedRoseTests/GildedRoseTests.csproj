@@ -22,6 +22,8 @@
 
     <ItemGroup>
         <ProjectReference Include="..\GildedRose\GildedRose.csproj" />
+        <ProjectReference Include="..\Gildedrose.Application\Gildedrose.Application.csproj" />
+        <ProjectReference Include="..\GildedRose.Domain\GildedRose.Domain.csproj" />
     </ItemGroup>
 
 </Project>

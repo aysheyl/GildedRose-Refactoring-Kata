@@ -18,14 +18,11 @@ namespace Gildedrose.Application.Services
     {
         public async Task<List<InventoryUpdateResultDto>> UpdateInventoryAsync()
         {
-            logger.LogInformation("Starting inventory update.");
-
             var items = await repository.GetAll();
             var results = new List<InventoryUpdateResultDto>();
-            var errorCount = 0;
 
             foreach (var item in items)
-            {                
+            {
                 try
                 {
                     if (string.IsNullOrWhiteSpace(item.Name))
@@ -55,7 +52,6 @@ namespace Gildedrose.Application.Services
                 }
             }
 
-            logger.LogInformation("Inventory update complete. {Count} items processed.", results.Count);
             return results;
         }
     }

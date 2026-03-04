@@ -26,16 +26,20 @@ public class Program
 
         for (int day = 1; day <= days; day++)
         {
+            Console.WriteLine($"\n---------------------------------------------------------------------------------------------");
             Console.WriteLine($"Day {day}");
-           
+            Console.WriteLine($"---------------------------------------------------------------------------------------------\n");
+
             var results = await handler.UpdateInventoryAsync();
-            
+
             foreach (var result in results)
             {
                 Console.WriteLine($"Original Item: {result.Name}, SellIn: {result.SellInOriginal}, Quality: {result.QualityOriginal}");
                 Console.WriteLine($"Updated Item: {result.Name}, SellIn: {result.SellInUpdated}, Quality: {result.QualityUpdated}");
-                Console.WriteLine("--------------------------------------------------");
+                Console.WriteLine("--------------------------------------------------------------------------------------------");
             }
-        }        
+
+            Console.WriteLine($"Inventory update complete. {results.Count} items processed.");
+        }
     }
 }
